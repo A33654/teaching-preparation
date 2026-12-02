@@ -24,7 +24,7 @@ services:
       - "15432:5432"
 
   neo4j:
-    image: neo4j:5
+    image: neo4j:2026.10.2
     restart: always
     healthcheck:
       test: ["CMD-SHELL", "cypher-shell -u neo4j -p ${NEO4J_PASSWORD:-neo4j123456} 'RETURN 1'"]
@@ -44,7 +44,7 @@ services:
   # 降低 Neo4j 往返压力。后端对其**优雅降级**——Redis 不可用时自动直连 Neo4j，
   # 因此这里不设 depends_on：即使 Redis 挂了，后端也必须能正常启动。
   redis:
-    image: redis:7-alpine
+    image: redis:8-alpine
     restart: always
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
